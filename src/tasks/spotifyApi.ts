@@ -2,6 +2,8 @@ import cron from 'node-cron';
 import { exec } from "node:child_process";
 import 'dotenv/config';
 
+export let spotifyKey = process.env['SPOTIFY_KEY'];
+
 const task = cron.schedule('* * * * *', async () => {
   const token = fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
@@ -12,7 +14,8 @@ const task = cron.schedule('* * * * *', async () => {
       'grant_type': 'client_credentials'
     })
   });
-  exec(`export ACCESS_TOKEN=${token}`, (error, stdout, stderr) => {});
+  console.log(token);
+  spotifyKey = token;
 }, { noOverlap: true });
 
 task.on('execution:finished', (ctx) => console.log('result:', ctx.execution?.result));
