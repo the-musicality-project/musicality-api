@@ -1,14 +1,32 @@
 {
   "name": "musicality-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
+  "description": "This project was bootstrapped with Fastify-CLI.",
+  "main": "./dist/app.js",
+  "directories": {
+    "test": "test"
+  },
   "scripts": {
-    "build": "tsc"
+    "test": "node --test test/**/*.test.js",
+    "start": "fastify start -l info app.js",
+    "dev": "fastify start -w -l info -P app.js"
   },
-  "dependencies": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/autoload": "^6.6.0",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "@sinclair/typebox": "^0.34.52",
+    "close-with-grace": "^2.5.0",
+    "fastify": "^5.12.8",
+    "fastify-plugin": "^6.0.1",
+    "typebox": "^1.4.8"
+  },
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   },
-  "private": true
+  "type": "module"
 }
