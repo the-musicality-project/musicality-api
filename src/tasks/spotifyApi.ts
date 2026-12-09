@@ -1,5 +1,6 @@
 import cron from 'node-cron';
 import { exec } from "node:child_process";
+import 'dotenv/config';
 
 const task = cron.schedule('* * * * *', async () => {
   const token = fetch('https://accounts.spotify.com/api/token', {
