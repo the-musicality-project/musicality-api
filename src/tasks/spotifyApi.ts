@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 export let spotifyKey = process.env['SPOTIFY_KEY'];
 
-const task = cron.schedule('* * * * *', async () => {
+const task = cron.schedule('*/55 * * * *', async () => {
   const token = fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: {
